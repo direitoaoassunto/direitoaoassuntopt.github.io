@@ -1,92 +1,358 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIREITO AO ASSUNTO LINK GUIDE</title>
+    <title>Direito ao Assunto · Links</title>
+    <meta name="description" content="Aquilo que a escola não te explica: os teus direitos, a política e o dinheiro.">
+    <meta name="theme-color" content="#F3E6CB">
+    <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        /* Estilo geral da página */
+        /* Tipos de letra do kit de marca (licença OFL na pasta assets/fonts) */
+        @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); font-display: swap; }
+        @font-face { font-family: "Sora"; src: url("assets/fonts/sora.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+        @font-face { font-family: "Inter"; src: url("assets/fonts/inter.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
+
+        /* Cores do kit de marca */
+        :root {
+            --vermelho-porta: #D7362A;
+            --vermelho-sombra: #B02A20;
+            --tinta: #1A1410;
+            --papel: #F3E6CB;
+            --raio-papel: #EAD9B4;
+            --luz: #F6C945;
+            --violeta: #7048E0;  /* Os Meus Direitos */
+            --azul: #2F6FD6;     /* A Minha Voz */
+            --verde: #1E8A62;    /* O Mundo à Minha Volta */
+            --laranja: #E08A1E;  /* O Meu Dinheiro */
+
+            --contorno: 3px solid var(--tinta);
+            --topo: 16px;
+            --logo: 156px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { background: var(--papel); }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
             margin: 0;
-            padding: 40px 20px;
-            box-sizing: border-box;
+            min-height: 100vh;
+            padding: var(--topo) 20px 32px;
+            color: var(--tinta);
+            font-family: "Inter", system-ui, sans-serif;
+            /* Raios a sair de trás da Têmis (o centro é o meio do logótipo) */
+            background: repeating-conic-gradient(from 90deg at 50% calc(var(--topo) + var(--logo) / 2),
+                var(--raio-papel) 0 8.1818deg, var(--papel) 0 16.3636deg);
         }
 
-        /* Foto de perfil */
-        .foto {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #e94560;
-            margin-bottom: 15px;
-        }
-
-        /* Nome e descrição */
-        h1 {
-            font-size: 1.4rem;
-            margin: 0 0 8px 0;
-        }
-
-        p {
-            font-size: 0.95rem;
-            color: #a0a0b0;
-            margin: 0 0 30px 0;
-            text-align: center;
-            max-width: 400px;
-        }
-
-        /* Contentor dos botões */
-        .links {
-            width: 100%;
+        main {
             max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Cabeçalho */
+        .logo {
+            display: block;
+            width: var(--logo);
+            height: var(--logo);
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 4px 0 0;
+            font-family: "Sora", system-ui, sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.75rem, 8.5vw, 2.125rem);
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .assinatura {
+            margin: 8px 0 0;
+            font-family: "Sora", system-ui, sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* Balão de fala */
+        .balao {
+            position: relative;
+            max-width: 340px;
+            margin: 20px auto 0;
+            padding: 11px 18px;
+            background: #fff;
+            border: var(--contorno);
+            border-radius: 22px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            text-wrap: balance;
+        }
+
+        .balao::before {
+            content: "";
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-top: var(--contorno);
+            border-left: var(--contorno);
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        /* Botões */
+        nav {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
+            margin-top: 20px;
         }
 
-        /* Estilo dos botões */
+        a {
+            transition: transform 0.15s, background-color 0.15s;
+        }
+
+        @media (hover: hover) {
+            a:hover { transform: translateY(-2px); }
+            .botao:hover { background: var(--luz); }
+        }
+
+        a:active { transform: translateY(1px); }
+
+        a:focus-visible {
+            outline: 3px solid var(--violeta);
+            outline-offset: 3px;
+        }
+
         .botao {
-            background-color: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
+            display: grid;
+            grid-template-columns: 40px 1fr 40px;
+            align-items: center;
+            gap: 10px;
+            min-height: 60px;
+            padding: 7px;
+            background: #fff;
+            border: var(--contorno);
+            border-radius: 999px;
+            color: var(--tinta);
             text-decoration: none;
-            padding: 16px 20px;
-            border-radius: 12px;
-            text-align: center;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.2s, background-color 0.2s;
+            font-family: "Sora", system-ui, sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1.25;
         }
 
-        /* Efeito ao passar o rato ou tocar */
-        .botao:hover {
-            background-color: #e94560;
-            transform: translateY(-2px);
+        .botao:active { background: var(--luz); }
+
+        .icone {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            background: var(--vermelho-porta);
+            border: var(--contorno);
+            border-radius: 50%;
+        }
+
+        .icone svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .seta {
+            font-family: "Inter", system-ui, sans-serif;
+            font-weight: 800;
+        }
+
+        /* Destaque: escolas */
+        .escola {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 14px 18px 18px;
+            background: repeating-conic-gradient(from 90deg at 80% 50%,
+                var(--vermelho-sombra) 0 8.1818deg, var(--vermelho-porta) 0 16.3636deg);
+            border: var(--contorno);
+            border-radius: 20px;
+            color: #fff;
+            text-align: left;
+            text-decoration: none;
+        }
+
+        .escola-texto { flex: 1; }
+
+        .escola-titulo {
+            display: block;
+            font-family: "Anton", Impact, sans-serif;
+            font-size: clamp(1.75rem, 8.5vw, 2.25rem);
+            line-height: 1.02;
+            text-transform: uppercase;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: var(--luz);
+            border: var(--contorno);
+            color: var(--tinta);
+            font-weight: 800;
+            font-size: clamp(0.66rem, 3.1vw, 0.75rem);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .escola img {
+            flex-shrink: 0;
+            width: clamp(76px, 24vw, 112px);
+            height: auto;
+            aspect-ratio: 1;
+            border: var(--contorno);
+            border-radius: 16px;
+        }
+
+        /* Os quatro trilhos */
+        .trilhos { margin-top: 32px; }
+
+        h2 {
+            margin: 0 0 14px;
+            font-family: "Anton", Impact, sans-serif;
+            font-weight: 400;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .trilhos ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 8px;
+            margin: 0 -4px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .trilhos li {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px 4px 8px;
+            background: var(--cor);
+            border: var(--contorno);
+            border-radius: 999px;
+            color: #fff;
+            font-weight: 800;
+            font-size: clamp(0.72rem, 3.2vw, 0.78rem);
+        }
+
+        .trilhos svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-family: "Sora", system-ui, sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            a { transition: none; }
         }
     </style>
 </head>
 <body>
+<main>
 
-    <!-- Substitui o link abaixo pelo link da tua foto -->
-    <img src="Perfil Instagram A - halo branco.png" alt="Foto de Perfil" class="foto">
+    <header>
+        <img class="logo" src="assets/logo.svg" width="156" height="156"
+             alt="Logótipo: a Témis, de olhos vendados, a bater à porta dentro de um D vermelho">
+        <h1>direito ao assunto</h1>
+        <p class="assinatura">Direto ao que te diz respeito.</p>
+        <p class="balao">Aquilo que a escola não te explica: os teus direitos, a política e o dinheiro ⚖️</p>
+    </header>
 
-    <h1>DIREITO AO ASSUNTO</h1>
-    <p>Aquilo que a escola não te explica: os teus direitos, a política e o dinheiro ⚖️.</p>
+    <nav aria-label="Links">
+        <a class="botao" href="https://www.instagram.com/direitoaoassunto.pt/" target="_blank" rel="noopener">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01"/></svg></span>
+            Instagram
+            <span class="seta" aria-hidden="true">→</span>
+        </a>
 
-    <div class="links">
-        <a href="https://www.instagram.com/direitoaoassunto.pt/" class="botao" target="_blank">Instagram</a>
-        <a href="https://youtube.com" class="botao" target="_blank">TikTok</a>
-        <a href="https://youtube.com" class="botao" target="_blank">Site</a>
-        <a href="https://youtube.com" class="botao" target="_blank">Leva-nos à tua escola!</a>
-        <a href="https://youtube.com" class="botao" target="_blank">Contacto email/parcerias</a>
-    </div>
+        <!-- TROCAR: pôr aqui o link do vosso TikTok -->
+        <a class="botao" href="https://youtube.com" target="_blank" rel="noopener">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 3v12.2a4.3 4.3 0 1 1-4.3-4.3M13.5 3c.4 2.9 2.6 5 5.5 5.3"/></svg></span>
+            TikTok
+            <span class="seta" aria-hidden="true">→</span>
+        </a>
 
+        <!-- TROCAR: pôr aqui o link do site -->
+        <a class="botao" href="https://youtube.com" target="_blank" rel="noopener">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg></span>
+            Site
+            <span class="seta" aria-hidden="true">→</span>
+        </a>
+
+        <!-- TROCAR: O-VOSSO-EMAIL@example.com (aparece aqui e no botão de baixo) -->
+        <a class="escola" href="mailto:O-VOSSO-EMAIL@example.com?subject=Leva-nos%20%C3%A0%20nossa%20escola">
+            <span class="escola-texto">
+                <span class="escola-titulo">Leva-nos à tua escola!</span>
+                <span class="etiqueta">Bate à nossa porta →</span>
+            </span>
+            <img src="assets/toc-toc.svg" alt="" width="112" height="112">
+        </a>
+
+        <a class="botao" href="mailto:O-VOSSO-EMAIL@example.com?subject=Contacto%20%2F%20parcerias">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></span>
+            Contacto email/parcerias
+            <span class="seta" aria-hidden="true">→</span>
+        </a>
+    </nav>
+
+    <section class="trilhos" aria-labelledby="titulo-trilhos">
+        <h2 id="titulo-trilhos">O que explicamos</h2>
+        <ul>
+            <li style="--cor: var(--violeta)">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 14H62L74 26V86H30ZM62 14V26H74M40 44H64M40 56H64M40 68H54"/></svg>
+                Os Meus Direitos
+            </li>
+            <li style="--cor: var(--azul)">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 50H82V86H18ZM38 50V18H62V50M42 34l6 6 10-12M34 68H66"/></svg>
+                A Minha Voz
+            </li>
+            <li style="--cor: var(--verde)">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="34" cy="36" r="11"/><circle cx="66" cy="36" r="11"/><path d="M14 82C14 64 24 56 34 56s16 6 16 14c0-8 6-14 16-14s20 8 20 26"/></svg>
+                O Mundo à Minha Volta
+            </li>
+            <li style="--cor: var(--laranja)">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34"/><path d="M60 34c-4-4-16-4-19 3-3 8 19 10 18 20-1 9-15 10-20 4M50 24V76"/></svg>
+                O Meu Dinheiro
+            </li>
+        </ul>
+    </section>
+
+    <footer>De jovens para jovens 🎓</footer>
+
+</main>
 </body>
 </html>
