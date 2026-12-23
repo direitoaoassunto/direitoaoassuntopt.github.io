@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre nós · Direito ao Assunto</title>
+    <meta name="description" content="Somos um projeto de jovens que explica leis, política e economia a alunos do secundário, de forma simples e próxima.">
+    <meta name="theme-color" content="#F3E6CB">
+    <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body class="sobre">
+<main>
+
+    <a class="aba aba-voltar" href="./"><span class="seta" aria-hidden="true">←</span> Início</a>
+
+    <header>
+        <img class="logo" src="assets/logo.svg" width="112" height="112"
+             alt="Logótipo: a Témis, de olhos vendados, a bater à porta dentro de um D vermelho">
+        <h1>Sobre nós</h1>
+        <p class="balao">De jovens para jovens.</p>
+    </header>
+
+    <!-- QUEM SOMOS: podem mudar o texto à vontade.
+         Para criar uma secção nova (ex.: a equipa), copiem um bloco <section> inteiro. -->
+    <section class="seccao" aria-labelledby="quem-somos">
+        <h2 id="quem-somos">Quem somos</h2>
+        <div class="cartao">
+            <p>Somos um projeto de jovens que explica leis, política e economia a alunos do secundário, de forma simples e próxima.</p>
+            <p>Aquilo que a escola não te explica: <strong>os teus direitos, a política e o dinheiro.</strong></p>
+        </div>
+    </section>
+
+    <section class="seccao" aria-labelledby="o-que-explicamos">
+        <h2 id="o-que-explicamos">O que explicamos</h2>
+        <ul class="areas">
+            <li style="--cor: var(--violeta)">
+                <span class="icone" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M30 14H62L74 26V86H30ZM62 14V26H74M40 44H64M40 56H64M40 68H54"/></svg></span>
+                Os Meus Direitos
+                <small>Direito</small>
+            </li>
+            <li style="--cor: var(--azul)">
+                <span class="icone" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M18 50H82V86H18ZM38 50V18H62V50M42 34l6 6 10-12M34 68H66"/></svg></span>
+                A Minha Voz
+                <small>Política</small>
+            </li>
+            <li style="--cor: var(--verde)">
+                <span class="icone" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="34" cy="36" r="11"/><circle cx="66" cy="36" r="11"/><path d="M14 82C14 64 24 56 34 56s16 6 16 14c0-8 6-14 16-14s20 8 20 26"/></svg></span>
+                O Mundo à Minha Volta
+                <small>Sociedade</small>
+            </li>
+            <li style="--cor: var(--laranja)">
+                <span class="icone" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/><path d="M60 34c-4-4-16-4-19 3-3 8 19 10 18 20-1 9-15 10-20 4M50 24V76"/></svg></span>
+                O Meu Dinheiro
+                <small>Economia</small>
+            </li>
+        </ul>
+    </section>
+
+    <section class="seccao" aria-labelledby="como-falamos">
+        <h2 id="como-falamos">Como falamos</h2>
+        <ul class="principios">
+            <li><h3>Direta</h3>Respondemos à pergunta na primeira frase. Os pormenores vêm depois.</li>
+            <li><h3>Próxima</h3>Tratamos por tu. Falamos como um colega mais velho, não como um professor.</li>
+            <li><h3>Rigorosa</h3>Cada resposta tem a lei por trás. Se não temos a certeza, dizemos.</li>
+            <li><h3>Neutra</h3>Explicamos o que diz a lei e as posições de todos os lados. Não dizemos em quem votar.</li>
+        </ul>
+    </section>
+
+    <section class="seccao" aria-labelledby="toc-toc">
+        <h2 id="toc-toc">Toc, toc.</h2>
+        <div class="cartao">
+            <p>Quem bate à porta é a Témis, a deusa da justiça: de venda, louros, túnica dourada e punho no ar.</p>
+            <p>É o projeto numa imagem: <strong>o Direito a bater à porta das escolas.</strong></p>
+        </div>
+    </section>
+
+    <section class="seccao" aria-labelledby="nas-escolas">
+        <h2 id="nas-escolas">Nas escolas</h2>
+        <div class="cartao">
+            <p>Não ficamos pelo telemóvel: vamos às escolas, com sessões gratuitas de 50 minutos.</p>
+        </div>
+        <a class="escola" href="mailto:direitoaoassunto.pt@gmail.com?subject=Leva-nos%20%C3%A0%20nossa%20escola">
+            <span class="escola-texto">
+                <span class="escola-titulo">Leva-nos à tua escola!</span>
+                <span class="etiqueta">Bate à nossa porta →</span>
+            </span>
+            <img src="assets/toc-toc.svg" alt="" width="112" height="112">
+        </a>
+    </section>
+
+    <section class="seccao" aria-labelledby="pergunta">
+        <h2 id="pergunta">Tens uma pergunta?</h2>
+        <a class="botao" href="https://ig.me/m/direitoaoassunto.pt">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c-4.8 0-8.5 3.4-8.5 7.8 0 2 .8 3.8 2.1 5.2L4.5 20.5l4.6-1.6c.9.3 1.9.4 2.9.4 4.8 0 8.5-3.5 8.5-8S16.8 3.5 12 3.5ZM9.7 9.1a2.4 2.4 0 1 1 3.4 2.2c-.7.3-1.1.8-1.1 1.6M12 15.7h.01"/></svg></span>
+            Pergunta-nos
+            <span class="seta" aria-hidden="true">→</span>
+        </a>
+    </section>
+
+    <footer>Ignorantia juris non excusat</footer>
+
+</main>
+
+<script src="assets/balao.js"></script>
+</body>
+</html>
