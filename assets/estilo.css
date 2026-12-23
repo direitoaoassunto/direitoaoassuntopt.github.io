@@ -256,6 +256,17 @@ h2 {
     stroke-linejoin: round;
 }
 
+/* Rodapé: o selo, um pouco torto como um carimbo feito à mão */
+.selo {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    transform: rotate(-8deg);
+}
+
+footer p { margin: 10px 0 0; }
+
 footer {
     margin-top: 30px;
     font-family: "Sora", system-ui, sans-serif;
