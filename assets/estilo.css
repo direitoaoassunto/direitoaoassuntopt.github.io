@@ -300,7 +300,7 @@ footer {
 .aba:active { transform: none; background: var(--luz); }
 
 /* Página "Sobre nós" */
-.sobre { --logo: 112px; }
+.sobre { --logo: clamp(180px, 58vw, 230px); }
 
 .sobre h1 {
     margin-top: 12px;
