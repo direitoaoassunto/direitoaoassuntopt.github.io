@@ -1,0 +1,383 @@
+/* Tipos de letra do kit de marca (licença OFL na pasta assets/fonts) */
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sora"; src: url("fonts/sora.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
+
+/* Cores do kit de marca */
+:root {
+    --vermelho-porta: #D7362A;
+    --vermelho-sombra: #B02A20;
+    --tinta: #1A1410;
+    --papel: #F3E6CB;
+    --raio-papel: #EAD9B4;
+    --luz: #F6C945;
+    --violeta: #7048E0;  /* Os Meus Direitos */
+    --azul: #2F6FD6;     /* A Minha Voz */
+    --verde: #1E8A62;    /* O Mundo à Minha Volta */
+    --laranja: #E08A1E;  /* O Meu Dinheiro */
+
+    --contorno: 3px solid var(--tinta);
+    --topo: 48px;
+    --logo: 156px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--papel); }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: var(--topo) 20px 32px;
+    color: var(--tinta);
+    font-family: "Inter", system-ui, sans-serif;
+    /* Raios a sair de trás da Têmis (o centro é o meio do logótipo) */
+    background: repeating-conic-gradient(from 90deg at 50% calc(var(--topo) + var(--logo) / 2),
+        var(--raio-papel) 0 8.1818deg, var(--papel) 0 16.3636deg);
+}
+
+main {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Cabeçalho */
+.logo {
+    display: block;
+    width: var(--logo);
+    height: var(--logo);
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 4px 0 0;
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.75rem, 8.5vw, 2.125rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.assinatura {
+    margin: 8px 0 0;
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* Balão de fala */
+.balao {
+    position: relative;
+    max-width: 340px;
+    margin: 20px auto 0;
+    padding: 11px 18px;
+    background: #fff;
+    border: var(--contorno);
+    border-radius: 22px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-wrap: balance;
+}
+
+.balao::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-top: var(--contorno);
+    border-left: var(--contorno);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+/* Botões */
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+a {
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+@media (hover: hover) {
+    a:hover { transform: translateY(-2px); }
+    .botao:hover { background: var(--luz); }
+}
+
+a:active { transform: translateY(1px); }
+
+a:focus-visible {
+    outline: 3px solid var(--violeta);
+    outline-offset: 3px;
+}
+
+.botao {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 7px;
+    background: #fff;
+    border: var(--contorno);
+    border-radius: 999px;
+    color: var(--tinta);
+    text-decoration: none;
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.25;
+}
+
+.botao:active { background: var(--luz); }
+
+.icone {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--vermelho-porta);
+    border: var(--contorno);
+    border-radius: 50%;
+}
+
+.icone svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.seta {
+    font-family: "Inter", system-ui, sans-serif;
+    font-weight: 800;
+}
+
+/* Destaque: escolas */
+.escola {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 14px 18px 18px;
+    background: repeating-conic-gradient(from 90deg at 80% 50%,
+        var(--vermelho-sombra) 0 8.1818deg, var(--vermelho-porta) 0 16.3636deg);
+    border: var(--contorno);
+    border-radius: 20px;
+    color: #fff;
+    text-align: left;
+    text-decoration: none;
+}
+
+.escola-texto { flex: 1; }
+
+.escola-titulo {
+    display: block;
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(1.75rem, 8.5vw, 2.25rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: var(--luz);
+    border: var(--contorno);
+    color: var(--tinta);
+    font-weight: 800;
+    font-size: clamp(0.66rem, 3.1vw, 0.75rem);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.escola img {
+    flex-shrink: 0;
+    width: clamp(76px, 24vw, 112px);
+    height: auto;
+    aspect-ratio: 1;
+    border: var(--contorno);
+    border-radius: 16px;
+}
+
+/* Os quatro trilhos */
+.trilhos { margin-top: 32px; }
+
+h2 {
+    margin: 0 0 14px;
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+.trilhos ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 8px;
+    margin: 0 -4px;
+    padding: 0;
+    list-style: none;
+}
+
+.trilhos li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px 4px 8px;
+    background: var(--cor);
+    border: var(--contorno);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: clamp(0.72rem, 3.2vw, 0.78rem);
+}
+
+.trilhos svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+footer {
+    margin-top: 30px;
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* Aba no topo, para saltar entre páginas */
+.aba {
+    position: absolute;
+    top: calc(-1 * var(--topo));
+    right: 0;
+    padding: 8px 14px;
+    background: #fff;
+    border: var(--contorno);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    color: var(--tinta);
+    text-decoration: none;
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.aba-voltar { right: auto; left: 0; }
+
+@media (hover: hover) {
+    .aba:hover { transform: none; padding-top: 12px; background: var(--luz); }
+}
+
+.aba:active { transform: none; background: var(--luz); }
+
+/* Página "Sobre nós" */
+.sobre { --logo: 112px; }
+
+.sobre h1 {
+    margin-top: 12px;
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 13vw, 3.25rem);
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.seccao { margin-top: 32px; }
+
+.cartao {
+    padding: 16px 18px;
+    background: #fff;
+    border: var(--contorno);
+    border-radius: 20px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.cartao p { margin: 0; }
+.cartao p + p { margin-top: 10px; }
+
+.areas,
+.principios {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.areas { grid-template-columns: 1fr 1fr; }
+.principios { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+
+.areas li,
+.principios li {
+    background: #fff;
+    border: var(--contorno);
+    border-radius: 18px;
+}
+
+.areas li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 8px;
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.areas .icone { background: var(--cor); }
+.areas .icone svg { stroke-width: 8; }
+
+.areas small {
+    margin-top: auto;
+    font-family: "Inter", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.principios li {
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.principios h3 {
+    margin: 0 0 4px;
+    color: var(--vermelho-porta);
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+}
+
+.seccao .escola { margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+    a { transition: none; }
+}
